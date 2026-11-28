@@ -11,17 +11,12 @@ export const InvoiceApp = () => {
     const { id, name, total, client, company, items: itemsInitial } = getInvoice();
 
     const [formItemsState, setFormItemsState] = useState({
-        productValue: '',
-        priceValue: '',
-        quantityValue: '',
+        product: '',
+        price: '',
+        quantity: '',
     });
 
-    const { productValue, priceValue, quantityValue } = formItemsState;
-
-    // const [productValue, setProductValue] = useState('');
-    // const [priceValue, setPriceValue] = useState(0);
-    // const [quantityValue, setQuantityValue] = useState(0);
-    
+    const { product, price, quantity } = formItemsState;
     const [items, setItems] = useState(itemsInitial);
     const [counter, setCounter] = useState(4);
 
@@ -33,66 +28,45 @@ export const InvoiceApp = () => {
         } );
     }
 
-
-    /*
-    const onProductChange = ( {target} ) => { 
-        console.log( target.value );
-        setProductValue( target.value );
-    }
-
-    const onPriceChange = ( {target} ) => { 
-        console.log( target.value );
-        setPriceValue( target.value );
-    }
-
-    const onQuantityChange = ( {target} ) => { 
-        console.log( target.value );
-        setQuantityValue( target.value );
-    }
-    */
-
     const onInvoiceItemsSubmit = (event) => {
         event.preventDefault();
 
-        if(productValue.trim().length <= 1) { 
+        if(product.trim().length <= 1) { 
             alert('Error: Escribe el nombre de producto.');
             return; 
         }
-        if(priceValue.trim().length < 1) {
+        if(price.trim().length < 1) {
             alert('Error: El precio debe ser mayor a 0.');
             return;
         }
-        if(isNaN(priceValue.trim())) {
+        if(isNaN(price.trim())) {
             alert('Error: El precio tiene que se un valor numerico.');
             return;
         } 
-        if(quantityValue.trim() < 1) { 
+        if(quantity.trim() < 1) { 
             alert('Error: La cantidad debe ser mayor a 0.');
             return 
         };
 
-        if(isNaN(quantityValue.trim())) { 
+        if(isNaN(quantity.trim())) { 
             alert('Error: La cantidad tiene que ser un valor numerico.');
             return; 
         }
 
         setItems([...items, { 
             id: counter, 
-            product:productValue.trim(), 
-            price: +priceValue.trim(), 
-            quantity: parseInt(quantityValue.trim(),10) }]);
+            product:product.trim(), 
+            price: +price.trim(), 
+            quantity: parseInt(quantity.trim(),10) 
+        }]);
 
-            // setProductValue('');
-            // setPriceValue(0);
-            // setQuantityValue(0);
+        setFormItemsState({ 
+            product: '',
+            price: '',
+            quantity: '',
+        });
 
-            /*
-            setFormItemsState({
-                productValue: '',
-                priceValue: '',
-                quantityValue: '',
-            });*/
-            setCounter(counter + 1);
+        setCounter(counter + 1);
     }
     
     return (
@@ -120,13 +94,13 @@ export const InvoiceApp = () => {
 
                     <form className="w-50" onSubmit={ onInvoiceItemsSubmit }>
                         <input className="form-control m-3" type="text" 
-                            name="product" value={productValue} 
+                            name="product" value={product} 
                             placeholder="Producto" onChange={ onInputChange } />
                         <input className="form-control m-3" type="text" 
-                            name="price" value={priceValue} 
+                            name="price" value={price} 
                             placeholder="Precio" onChange={ onInputChange } />
                         <input className="form-control m-3" type="text" 
-                            name="quantity" value={quantityValue} 
+                            name="quantity" value={quantity} 
                             placeholder="Cantidad" onChange={ onInputChange } />
                             
                         <button type="submit" className="btn btn-primary m-3">Nuevo Items</button>
