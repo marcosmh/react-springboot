@@ -42,15 +42,33 @@ export const InvoiceApp = () => {
                     <form className="w-50" onSubmit={ event => {
                         event.preventDefault();
 
-                        if(productValue.trim().length <= 1) return;
-                        if(priceValue.trim().length < 1) return;
-                        if(quantityValue.trim() < 1) return;
+                        if(productValue.trim().length <= 1) { 
+                            alert('Error: Escribe el nombre de producto.');
+                            return; 
+                        }
+                        if(priceValue.trim().length < 1) {
+                            alert('Error: El precio debe ser mayor a 0.');
+                            return;
+                        }
+                        if(isNaN(priceValue.trim())) {
+                            alert('Error: El precio tiene que se un valor numerico.');
+                            return;
+                        } 
+                        if(quantityValue.trim() < 1) { 
+                            alert('Error: La cantidad debe ser mayor a 0.');
+                            return 
+                        };
+
+                        if(isNaN(quantityValue.trim())) { 
+                            alert('Error: La cantidad tiene que ser un valor numerico.');
+                            return; 
+                        }
 
                         setItems([...items, { 
-                            id: 4, 
-                            product:productValue, 
-                            price: +priceValue, 
-                            quantity: parseInt(quantityValue,10) }]);
+                            id: counter, 
+                            product:productValue.trim(), 
+                            price: +priceValue.prim(), 
+                            quantity: parseInt(quantityValue.trim(),10) }]);
 
                             setProductValue('');
                             setPriceValue(0);
