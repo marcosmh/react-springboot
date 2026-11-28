@@ -6,7 +6,6 @@ import { InvoiceView } from "./components/InvoiceView";
 import { ListItemsView } from "./components/ListItemsView";
 import { TotalView } from "./components/TotalView";
 
-
 export const InvoiceApp = () => {
 
     const { id, name, total, client, company, items: itemsInitial } = getInvoice();
@@ -15,6 +14,58 @@ export const InvoiceApp = () => {
     const [quantityValue, setQuantityValue] = useState(0);
     const [items, setItems] = useState(itemsInitial);
     const [counter, setCounter] = useState(4);
+
+    const onProductChange = ( {target} ) => { 
+        console.log( target.value );
+        setProductValue( target.value );
+    }
+
+    const onPriceChange = ( {target} ) => { 
+        console.log( target.value );
+        setPriceValue( target.value );
+    }
+
+    const onQuantityChange = ( {target} ) => { 
+        console.log( target.value );
+        setQuantityValue( target.value );
+    }
+
+    const onInvoiceItemsSubmit = (event) => {
+        event.preventDefault();
+
+        if(productValue.trim().length <= 1) { 
+            alert('Error: Escribe el nombre de producto.');
+            return; 
+        }
+        if(priceValue.trim().length < 1) {
+            alert('Error: El precio debe ser mayor a 0.');
+            return;
+        }
+        if(isNaN(priceValue.trim())) {
+            alert('Error: El precio tiene que se un valor numerico.');
+            return;
+        } 
+        if(quantityValue.trim() < 1) { 
+            alert('Error: La cantidad debe ser mayor a 0.');
+            return 
+        };
+
+        if(isNaN(quantityValue.trim())) { 
+            alert('Error: La cantidad tiene que ser un valor numerico.');
+            return; 
+        }
+
+        setItems([...items, { 
+            id: counter, 
+            product:productValue.trim(), 
+            price: +priceValue.trim(), 
+            quantity: parseInt(quantityValue.trim(),10) }]);
+
+            setProductValue('');
+            setPriceValue(0);
+            setQuantityValue(0);
+            setCounter(counter + 1);
+    }
     
     return (
         <>
@@ -39,60 +90,16 @@ export const InvoiceApp = () => {
                     <ListItemsView title='Productos de la Factura' items={items} />
                     <TotalView total={ total } />
 
-                    <form className="w-50" onSubmit={ event => {
-                        event.preventDefault();
-
-                        if(productValue.trim().length <= 1) { 
-                            alert('Error: Escribe el nombre de producto.');
-                            return; 
-                        }
-                        if(priceValue.trim().length < 1) {
-                            alert('Error: El precio debe ser mayor a 0.');
-                            return;
-                        }
-                        if(isNaN(priceValue.trim())) {
-                            alert('Error: El precio tiene que se un valor numerico.');
-                            return;
-                        } 
-                        if(quantityValue.trim() < 1) { 
-                            alert('Error: La cantidad debe ser mayor a 0.');
-                            return 
-                        };
-
-                        if(isNaN(quantityValue.trim())) { 
-                            alert('Error: La cantidad tiene que ser un valor numerico.');
-                            return; 
-                        }
-
-                        setItems([...items, { 
-                            id: counter, 
-                            product:productValue.trim(), 
-                            price: +priceValue.prim(), 
-                            quantity: parseInt(quantityValue.trim(),10) }]);
-
-                            setProductValue('');
-                            setPriceValue(0);
-                            setQuantityValue(0);
-                            setCounter(counter + 1);
-                        }}>
+                    <form className="w-50" onSubmit={ onInvoiceItemsSubmit }>
                         <input className="form-control m-3" type="text" 
                             name="product" value={productValue} 
-                            placeholder="Producto" onChange={ event => { 
-                                console.log( event.target.value );
-                                setProductValue( event.target.value );
-                                }} />
+                            placeholder="Producto" onChange={ onProductChange} />
                         <input className="form-control m-3" type="text" 
                             name="price" value={priceValue} 
-                            placeholder="Precio" onChange={ event => { 
-                                console.log( event.target.value );
-                                setPriceValue( event.target.value );
-                                }} />
+                            placeholder="Precio" onChange={ onPriceChange } />
                         <input className="form-control m-3" type="text" 
                             name="quantity" value={quantityValue} 
-                            placeholder="Cantidad" onChange={ event => { 
-                                console.log( event.target.value );
-                                setQuantityValue( event.target.value );
-                                }} />
+                            placeholder="Cantidad" onChange={ onQuantityChange } />
                             
                         <button type="submit" className="btn btn-primary m-3">Nuevo Items</button>
                     </form>
