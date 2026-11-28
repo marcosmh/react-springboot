@@ -9,12 +9,32 @@ import { TotalView } from "./components/TotalView";
 export const InvoiceApp = () => {
 
     const { id, name, total, client, company, items: itemsInitial } = getInvoice();
-    const [productValue, setProductValue] = useState('');
-    const [priceValue, setPriceValue] = useState(0);
-    const [quantityValue, setQuantityValue] = useState(0);
+
+    const [formItemsState, setFormItemsState] = useState({
+        productValue: '',
+        priceValue: '',
+        quantityValue: '',
+    });
+
+    const { productValue, priceValue, quantityValue } = formItemsState;
+
+    // const [productValue, setProductValue] = useState('');
+    // const [priceValue, setPriceValue] = useState(0);
+    // const [quantityValue, setQuantityValue] = useState(0);
+    
     const [items, setItems] = useState(itemsInitial);
     const [counter, setCounter] = useState(4);
 
+     const onInputChange = ( { target: { name, value } } ) => { 
+        console.log( name, ' : ', value );
+        setFormItemsState( {
+            ...formItemsState,
+            [name]: value
+        } );
+    }
+
+
+    /*
     const onProductChange = ( {target} ) => { 
         console.log( target.value );
         setProductValue( target.value );
@@ -29,6 +49,7 @@ export const InvoiceApp = () => {
         console.log( target.value );
         setQuantityValue( target.value );
     }
+    */
 
     const onInvoiceItemsSubmit = (event) => {
         event.preventDefault();
@@ -61,9 +82,16 @@ export const InvoiceApp = () => {
             price: +priceValue.trim(), 
             quantity: parseInt(quantityValue.trim(),10) }]);
 
-            setProductValue('');
-            setPriceValue(0);
-            setQuantityValue(0);
+            // setProductValue('');
+            // setPriceValue(0);
+            // setQuantityValue(0);
+
+            /*
+            setFormItemsState({
+                productValue: '',
+                priceValue: '',
+                quantityValue: '',
+            });*/
             setCounter(counter + 1);
     }
     
@@ -93,13 +121,13 @@ export const InvoiceApp = () => {
                     <form className="w-50" onSubmit={ onInvoiceItemsSubmit }>
                         <input className="form-control m-3" type="text" 
                             name="product" value={productValue} 
-                            placeholder="Producto" onChange={ onProductChange} />
+                            placeholder="Producto" onChange={ onInputChange } />
                         <input className="form-control m-3" type="text" 
                             name="price" value={priceValue} 
-                            placeholder="Precio" onChange={ onPriceChange } />
+                            placeholder="Precio" onChange={ onInputChange } />
                         <input className="form-control m-3" type="text" 
                             name="quantity" value={quantityValue} 
-                            placeholder="Cantidad" onChange={ onQuantityChange } />
+                            placeholder="Cantidad" onChange={ onInputChange } />
                             
                         <button type="submit" className="btn btn-primary m-3">Nuevo Items</button>
                     </form>
