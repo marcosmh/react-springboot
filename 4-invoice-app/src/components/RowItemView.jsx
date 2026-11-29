@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 
-export const RowItemView = ({ product, price, quantity }) => {
+export const RowItemView = ({ id,product, price, quantity, handlerDeleteItem }) => {
 
     if (import.meta.env.DEV) {
         PropTypes.checkPropTypes(
@@ -14,9 +14,10 @@ export const RowItemView = ({ product, price, quantity }) => {
     return (
         <>
             <tr>
-              <th>{ product }</th>
-              <th>{ price }</th>
-              <th>{ quantity }</th>
+              <td>{ product }</td>
+              <td>{ price }</td>
+              <td>{ quantity }</td>
+              <td><button onClick={ () => handlerDeleteItem(id) } className="btn btn-danger">Eliminar</button></td>
             </tr>
         </>
     );

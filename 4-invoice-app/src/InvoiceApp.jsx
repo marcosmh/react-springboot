@@ -70,6 +70,10 @@ export const InvoiceApp = () => {
         setCounter(counter + 1);
     }
 
+    const handlerDeleteItem = (id) => {
+        setItems( items.filter( item => item.id !== id ) );
+    }
+
     const onActiveForm = () => {
         setActiveForm(!activeForm);
     }
@@ -94,7 +98,7 @@ export const InvoiceApp = () => {
                             </div>
                         </div>
                 
-                    <ListItemsView title='Productos de la Factura' items={items} />
+                    <ListItemsView title='Productos de la Factura' items={items} handlerDeleteItem={ id => handlerDeleteItem(id) } />
                     <TotalView total={ total } />
                     <button onClick={ onActiveForm } className="btn btn-secondary">
                         { !activeForm ? 'Agregar Item' : 'Cerrar Form'}  
