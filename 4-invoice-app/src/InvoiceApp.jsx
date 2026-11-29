@@ -29,9 +29,21 @@ const invoiceInitial = {
 
 export const InvoiceApp = () => {
 
+    const [counter, setCounter] = useState(4);
+
     const [invoice, setInvoice] = useState( invoiceInitial );
 
     const [items, setItems] = useState([]);
+
+    const [formItemsState, setFormItemsState] = useState({
+        product: '',
+        price: '',
+        quantity: '',
+    });
+
+    const { id, name, total, client, company } = invoice;
+
+    const { product, price, quantity } = formItemsState;
 
     useEffect(() => {
         const data = getInvoice();
@@ -40,18 +52,23 @@ export const InvoiceApp = () => {
         setItems(data.items);
     },[]);
 
-    const { id, name, total, client, company, items: itemsInitial } = invoice;
+    useEffect( () => {
+        // console.log('El precio ha cambió');
+    }, [price]);
 
-    const [formItemsState, setFormItemsState] = useState({
-        product: '',
-        price: '',
-        quantity: '',
-    });
+    useEffect( () => {
+        // console.log('El formItemsState ha cambió');
+    }, [formItemsState]);
 
-    const { product, price, quantity } = formItemsState;
-    const [counter, setCounter] = useState(4);
+    useEffect( () => {
+        // console.log('El counter ha cambió');
+    }, [counter]);
 
-     const onInputChange = ( { target: { name, value } } ) => { 
+     useEffect( () => {
+        console.log('Los items ha cambió');
+    }, [items]);
+
+    const onInputChange = ( { target: { name, value } } ) => { 
         console.log( name, ' : ', value );
         setFormItemsState( {
             ...formItemsState,
