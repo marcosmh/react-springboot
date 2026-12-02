@@ -24,5 +24,7 @@ Projects React &amp; Spring Boot
 
 * npm crate vite
 
+* npm run dev
+
 * npm install prop-types
 
