@@ -1,0 +1,34 @@
+export const CartView = () => {
+    return (
+        <>
+            <h3>Carro de Compras</h3>
+          <table border="1" className="table table-striped table-hover">
+            <thead>
+               <tr>
+                 <th>Producto</th>
+                 <th>Precio</th>
+                 <th>Cantidad</th>
+                 <th>Total</th>
+                 <th>Eliminar</th>
+               </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>Producto</td>
+                  <td>Precio</td>
+                  <td>Cantidad</td>
+                  <td>Total</td>
+                  <td>Eliminar</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colSpan="3" className="text-end fw-bold">Total</td>
+                <td colSpan="2" className="text-end fw-bold"  >$5000.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </>
+    );
+
+}

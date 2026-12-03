@@ -1,61 +1,15 @@
-import { useState, useEffect  } from "react";
-import { getProducts } from "./services/productService";
+import { CartView } from "./components/CartView";
+import { CatalogView } from "./components/CatalogView";
 
 export const CartApp = () => {
-
- const [products, setProducts] = useState([]);
-
- useEffect( () => {
-    setProducts( getProducts() );
-  }, [] );
 
  return (
    <>
      <div>
         <h3>Cart App</h3>
-        <div className="row">
-          { products.map( prod => (
-            <div className="col-4 my-2" key={ prod.id }>
-              <div className="card">
-                <div className="card-body">
-                  <h5 className="card-title">{ prod.name}</h5>
-                  <p className="card-text"> { prod.description }</p>
-                  <p className="card-text">{ prod.price.toFixed(2) }</p>
-                  <button className="btn btn-primary">Agregar</button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
+        <CatalogView />
         <div className="my-4 w-50">
-          <h3>Carro de Compras</h3>
-          <table border="1" className="table table-striped table-hover">
-            <thead>
-               <tr>
-                 <th>Producto</th>
-                 <th>Precio</th>
-                 <th>Cantidad</th>
-                 <th>Total</th>
-                 <th>Eliminar</th>
-               </tr>
-            </thead>
-            <tbody>
-                <tr>
-                  <td>Producto</td>
-                  <td>Precio</td>
-                  <td>Cantidad</td>
-                  <td>Total</td>
-                  <td>Eliminar</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colSpan="3" className="text-end fw-bold">Total</td>
-                <td colSpan="2" className="text-end fw-bold"  >$5000.00</td>
-              </tr>
-            </tfoot>
-          </table>
+          <CartView />
         </div>
      </div>
    </> 
