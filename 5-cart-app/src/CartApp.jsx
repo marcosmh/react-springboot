@@ -1,70 +1,31 @@
+import { useState, useEffect  } from "react";
+import { getProducts } from "./services/productService";
+
 export const CartApp = () => {
- return(
+
+ const [products, setProducts] = useState([]);
+
+ useEffect( () => {
+    setProducts( getProducts() );
+  }, [] );
+
+ return (
    <>
-     
      <div>
         <h3>Cart App</h3>
         <div className="row">
-          <div className="col-4 my-2">
-            <div className="card">
-              <div className="card-body">
-                <h5 className="card-title">Teclado Mecanico RGB</h5>
-                <p className="card-text">Teclado Mecanico con luces RGB switches cherry red</p>
-                <p className="card-text">$1000.00</p>
-                <button className="btn btn-primary">Agregar</button>
+          { products.map( prod => (
+            <div className="col-4 my-2" key={ prod.id }>
+              <div className="card">
+                <div className="card-body">
+                  <h5 className="card-title">{ prod.name}</h5>
+                  <p className="card-text"> { prod.description }</p>
+                  <p className="card-text">{ prod.price.toFixed(2) }</p>
+                  <button className="btn btn-primary">Agregar</button>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="col-4 my-2">
-            <div className="card">
-              <div className="card-body">
-                <h5 className="card-title">Samsung Smart TV 55</h5>
-                <p className="card-text">Pantalla resolución 4K Ultra HD (3840 x 2160 píxeles) Tizen OS</p>
-                <p className="card-text">$3000.00</p>
-                <button className="btn btn-primary">Agregar</button>
-              </div>
-            </div>
-          </div>
-          <div className="col-4 my-2">
-            <div className="card">
-              <div className="card-body">
-                <h5 className="card-title">Audifono Bluetooth Sony</h5>
-                <p className="card-text">Audífonos intraurales (True Wireless), modo sonido ambiente y hasta 22 horas de autonomía total con estuche</p>
-                <p className="card-text">$770.00</p>
-                <button className="btn btn-primary">Agregar</button>
-              </div>
-            </div>
-          </div>
-          <div className="col-4 my-2">
-            <div className="card">
-              <div className="card-body">
-                <h5 className="card-title">Memoria Corsair 8GB DRR5</h5>
-                <p className="card-text">Módulo compacto (SO-DIMM) a 4800 MHz y 1.1 DDR5</p>
-                <p className="card-text">$3000.00</p>
-                <button className="btn btn-primary">Agregar</button>
-              </div>
-            </div>
-          </div>
-          <div className="col-4 my-2">
-            <div className="card">
-              <div className="card-body">
-                <h5 className="card-title">Asus Nvidia RTX</h5>
-                <p className="card-text">Opción equilibrada de dos ventiladores Axial-tech con memoria GDDR7 ultrarrápida y 3840 núcleos CUDA para juegos competitivos y edición ligera.</p>
-                <p className="card-text">$5000.00</p>
-                <button className="btn btn-primary">Agregar</button>
-              </div>
-            </div>
-          </div>
-          <div className="col-4 my-2">
-            <div className="card">
-              <div className="card-body">
-                <h5 className="card-title">CPU Intel Core i5</h5>
-                <p className="card-text">Modelo desbloqueado para gaming exigente y edición con 14 núcleos (6P + 8E), 20 hilos, reloj hasta 5.3 GHz y gráficos integrados UHD 770</p>
-                <p className="card-text">$4000.00</p>
-                <button className="btn btn-primary">Agregar</button>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
 
         <div className="my-4 w-50">
