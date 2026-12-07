@@ -1,4 +1,10 @@
-export const CartView = ({ items }) => {
+export const CartView = ({ handlerDelete, items }) => {
+
+  const onDeleteProduct = (id) => {
+    console.log("Eliminar producto del carrito" + id);
+    handlerDelete(id);
+  }
+
     return (
         <>
           <h3>Carro de Compras</h3>
@@ -19,7 +25,9 @@ export const CartView = ({ items }) => {
                     <td>{ item.product.price }</td>
                     <td>{ item.quantity }</td>
                     <td>{ item.quantity * item.product.price }</td>
-                    <td>Eliminar</td>
+                    <td>
+                      <button onClick={ () => onDeleteProduct(item.product.id) } className="btn btn-danger">Eliminar</button>
+                    </td>
                 </tr>
                 ))}
             </tbody>

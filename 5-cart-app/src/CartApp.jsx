@@ -35,19 +35,27 @@ const handlerAddProductCart = (product) => {
         }
       ]);
   }
-
-  
-
 };
+
+const handlerDeleteProductCart = (id) => {
+  setCartItems([
+    ...cartItems.filter( item => item.product.id !== id ),
+  ]);
+
+}
 
  return (
    <>
      <div>
         <h3>Cart App</h3>
         <CatalogView handler={handlerAddProductCart} />
-        <div className="my-4 w-50">
-          <CartView items={ cartItems } />
-        </div>
+
+        { cartItems?.length <= 0 || 
+          ( <div className="my-4 w-50">
+             <CartView items={ cartItems } handlerDelete={handlerDeleteProductCart} />
+            </div> 
+         ) 
+        }
      </div>
    </> 
  );
