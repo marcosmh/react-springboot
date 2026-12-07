@@ -18,16 +18,6 @@ const handlerAddProductCart = (product) => {
   const hasItem = cartItems.find( item => item.product.id === product.id );
   console.log("hasItem: ", hasItem);
   if(hasItem) {
-    /*s  
-    setCartItems([
-        ...cartItems.filter( item => item.product.id !== product.id),
-        {
-          product,
-          quantity: hasItem.quantity + 1,
-
-        }
-      ]);
-      */
      setCartItems( 
       cartItems.map( (i) => {
         if(i.product.id === product.id) {
