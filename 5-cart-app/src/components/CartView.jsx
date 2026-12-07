@@ -18,7 +18,7 @@ export const CartView = ({ items }) => {
                     <td>{ item.product.name }</td>
                     <td>{ item.product.price }</td>
                     <td>{ item.quantity }</td>
-                    <td>{ item.quantity * item.total }</td>
+                    <td>{ item.quantity * item.product.price }</td>
                     <td>Eliminar</td>
                 </tr>
                 ))}
