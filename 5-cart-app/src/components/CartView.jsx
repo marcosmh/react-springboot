@@ -1,9 +1,21 @@
+import { useEffect, useState } from "react";
+import { calculateTotal } from "../services/productService";
+
 export const CartView = ({ handlerDelete, items }) => {
 
+  const [total, setTotal] = useState(0);
+
   const onDeleteProduct = (id) => {
-    console.log("Eliminar producto del carrito" + id);
     handlerDelete(id);
   }
+
+  useEffect( () => {
+    setTotal(
+      calculateTotal(items)
+    );
+  }, [items]);
+
+  
 
     return (
         <>
@@ -34,7 +46,7 @@ export const CartView = ({ handlerDelete, items }) => {
             <tfoot>
               <tr>
                 <td colSpan="3" className="text-end fw-bold">Total</td>
-                <td colSpan="2" className="text-end fw-bold"  >$5000.00</td>
+                <td colSpan="2" className="text-end fw-bold"  >$ { total.toFixed(2) } </td>
               </tr>
             </tfoot>
           </table>
