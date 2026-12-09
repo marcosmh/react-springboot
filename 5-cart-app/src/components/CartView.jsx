@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
 import { calculateTotal } from "../services/productService";
 
-export const CartView = ({ handlerDelete, items }) => {
+export const CartView = ({ handlerDelete, items = [] }) => {
 
   const [total, setTotal] = useState(0);
 
   const onDeleteProduct = (id) => {
     handlerDelete(id);
-  }
+  } 
 
   useEffect( () => {
-    setTotal(
+    setTotal( 
       calculateTotal(items)
     );
+    sessionStorage.setItem("cart", JSON.stringify(items));
   }, [items]);
 
   
@@ -31,7 +32,7 @@ export const CartView = ({ handlerDelete, items }) => {
                </tr>
             </thead>
             <tbody>
-                { items.map( item => (
+                { items.map( (item) => (
                   <tr key={ item.product.id }>
                     <td>{ item.product.name }</td>
                     <td>{ item.product.price }</td>
