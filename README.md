@@ -20,6 +20,14 @@ Projects React &amp; Spring Boot
 
 * https://legacy.reactjs.org/docs/strict-mode.html
 
+* https://es.react.dev/reference/react/useReducer
+
+* https://es.react.dev/reference/react/useReducer#writing-the-reducer-function
+
+* https://es.react.dev/learn/extracting-state-logic-into-a-reducer#comparing-usestate-and-usereducer
+
+* https://es.react.dev/learn/extracting-state-logic-into-a-reducer
+
 ## Commands
 
 * npm crate vite
