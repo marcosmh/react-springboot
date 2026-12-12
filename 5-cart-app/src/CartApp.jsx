@@ -1,44 +1,10 @@
-import { useEffect, useReducer } from "react";
 import { CartView } from "./components/CartView";
 import { CatalogView } from "./components/CatalogView";
-import { itemsReducer } from "./reducer/itemsReducer";
-import { AddProductCart, UpdateQuantityProductCart, DeleteProductCart  } from "./reducer/itemsActions";
-
-const initialCartItems = JSON.parse(sessionStorage.getItem("cart")) || [];
-console.log("initialCartItems: ", initialCartItems);
+import { useItemsCart } from "./hooks/useItemsCart";
               
 export const CartApp = () => {
 
-const [cartItems, dispatch] = useReducer(itemsReducer, initialCartItems);
-
- useEffect( () => {
-    sessionStorage.setItem("cart", JSON.stringify(cartItems));
-  }, [cartItems]);
-
-const handlerAddProductCart = (product) => {  
-
-  const hasItem = cartItems.find( item => item.product.id === product.id );
-  console.log("hasItem: ", hasItem);
-  if(hasItem) {
-      dispatch({
-        type: UpdateQuantityProductCart,
-        payload: product,
-      });
-
-  } else {
-      dispatch({
-        type: AddProductCart,
-        payload: product,
-      });
-  }
-};
-
-const handlerDeleteProductCart = (id) => {
-  dispatch({
-    type: DeleteProductCart,
-    payload: id,
-  });
-}
+ const { cartItems, handlerAddProductCart, handlerDeleteProductCart } = useItemsCart();
 
  return (
    <>
