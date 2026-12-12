@@ -1,14 +1,10 @@
-import { useState, useEffect  } from "react";
+import { useState } from "react";
 import { getProducts } from "../services/productService";
 import { ProductCardView } from "./ProductCardView";
 
 export const CatalogView = ({ handler}) => {
 
-    const [products, setProducts] = useState([]);
-
-    useEffect( () => {
-        setProducts( getProducts() );
-    }, [] );
+    const [products] = useState(getProducts);
 
     return (
         <>

@@ -1,17 +1,11 @@
-import { useEffect, useState } from "react";
 import { calculateTotal } from "../services/productService";
 
 export const CartView = ({ handlerDelete, items = [] }) => {
-
-  const [total, setTotal] = useState(0);
+  const total = calculateTotal(items);
 
   const onDeleteProduct = (id) => {
     handlerDelete(id);
   } 
-
-  useEffect( () => {
-    setTotal( calculateTotal(items) );
-  }, [items]);
 
     return (
         <>
