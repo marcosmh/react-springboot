@@ -1,11 +1,17 @@
+import { useNavigate } from "react-router-dom";
 import { calculateTotal } from "../services/productService";
 
 export const CartView = ({ handlerDelete, items = [] }) => {
   const total = calculateTotal(items);
+  const navigate = useNavigate();
 
   const onDeleteProduct = (id) => {
     handlerDelete(id);
   } 
+
+  const onCatalog = () => {
+    navigate('/catalog');
+  }
 
     return (
         <>
@@ -40,6 +46,11 @@ export const CartView = ({ handlerDelete, items = [] }) => {
               </tr>
             </tfoot>
           </table>
+          <button 
+            className="btn btn-primary"
+            onClick={onCatalog} >
+             Seguir Comprando
+          </button>
         </>
     );
 
